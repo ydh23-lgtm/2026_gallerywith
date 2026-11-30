@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Special Gift — Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+KR:wght@300;400;500;700&display=block" rel="stylesheet">
+<style>
+  :root{--night:#0c1322;--wine:#5b1a2a;--gold:#d4b06a;--gold-soft:#e9d5a6;--cream:#f6f0e4;--ink:#2a2622;--muted:#8a8275;
+    --en:"Cormorant Garamond",serif;--kr:"Noto Sans KR",sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+  body{font-family:var(--kr);-webkit-font-smoothing:antialiased;word-break:keep-all}
+  .en{font-family:var(--en);font-weight:600}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;text-align:center}
+  .slide.on{display:flex;flex-direction:column;align-items:center}
+  .dark{color:var(--cream);background:
+      radial-gradient(ellipse 75% 45% at 50% 42%, rgba(212,176,106,.20), transparent 70%),
+      radial-gradient(ellipse 70% 35% at 50% 108%, rgba(91,26,42,.65), transparent 70%),
+      linear-gradient(180deg,#0a1020 0%,var(--night) 55%,#151024 100%)}
+  canvas.snow{position:absolute;inset:0;pointer-events:none}
+  .z{position:relative;z-index:2}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--gold)}
+  .ornament::before,.ornament::after{content:"";height:1.5px;width:90px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .ornament::after{transform:scaleX(-1)}
+  .gold-text{background:linear-gradient(180deg,#f8e8bf 0%,var(--gold) 55%,#a8813d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ribbon{position:absolute;left:0;right:0;bottom:0;height:78px;background:var(--wine);display:flex;align-items:center;justify-content:center;z-index:3}
+  .ribbon::before,.ribbon::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:rgba(212,176,106,.55)}
+  .ribbon::before{top:10px}.ribbon::after{bottom:10px}
+  .ribbon svg{width:120px;position:relative;z-index:1}
+
+  /* 1 — cover */
+  #s1 .logo{width:200px;margin-top:84px}
+  #s1 .presents{margin-top:150px;font-size:24px;color:var(--gold-soft)}
+  #s1 .presents .en{font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-right:.35em}
+  #s1 .ornament{margin:34px 0 30px}
+  #s1 .sub{font-size:34px;letter-spacing:.2em}
+  #s1 .title{font-family:var(--en);font-style:italic;font-weight:600;font-size:220px;line-height:1;margin:22px 0 10px}
+  #s1 .artists{font-size:30px;font-weight:500;letter-spacing:.24em;margin-top:24px}
+  #s1 .artists span{color:var(--gold);margin:0 .45em;letter-spacing:0}
+  #s1 .when{margin-top:56px;padding:24px 56px;border:1.5px solid rgba(212,176,106,.5);border-radius:48px;background:rgba(12,19,34,.35);display:flex;flex-direction:column;gap:6px}
+  #s1 .when .d{font-size:30px;font-weight:500;letter-spacing:.05em}
+  #s1 .when .t{font-size:23px;color:var(--gold-soft)}
+  #s1 .when .t i{font-style:normal;opacity:.45;margin:0 .6em}
+  #s1 .venue{margin-top:30px;font-size:24px;color:rgba(246,240,228,.8)}
+
+  /* 2 — artists */
+  #s2{background:#fff;color:var(--ink)}
+  #s2 .eyebrow{margin-top:120px;font-family:var(--en);font-weight:700;letter-spacing:.32em;text-transform:uppercase;font-size:26px;color:#a8813d}
+  #s2 h2{font-weight:500;font-size:48px;margin-top:16px;letter-spacing:.03em}
+  #s2 .lead{font-size:24px;color:var(--muted);font-weight:300;margin-top:20px;line-height:1.7}
+  #s2 .row{display:flex;justify-content:center;align-items:center;gap:56px;margin-top:150px;padding:0 50px}
+  #s2 .card{width:240px;display:flex;flex-direction:column;align-items:center}
+  #s2 .art{height:432px;width:240px;display:flex;align-items:center;justify-content:center}
+  #s2 .art img{max-width:240px;max-height:432px;display:block}
+  #s2 .art.circle{align-items:center}
+  #s2 .name{margin-top:34px;font-size:30px;font-weight:500;letter-spacing:.28em}
+  #s2 .foot{position:absolute;bottom:90px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+  #s2 .foot .t{font-family:var(--en);font-style:italic;font-weight:600;font-size:44px;color:#a8813d;line-height:1}
+  #s2 .foot img{width:170px}
+
+  /* 3 — info */
+  #s3 .logo{width:190px;margin-top:130px}
+  #s3 .eyebrow{margin-top:56px;font-family:var(--en);font-weight:700;letter-spacing:.32em;text-transform:uppercase;font-size:26px;color:var(--gold)}
+  #s3 .title{font-family:var(--en);font-style:italic;font-weight:600;font-size:104px;line-height:1.05;margin-top:16px}
+  #s3 .sub{font-size:25px;color:rgba(246,240,228,.75);margin-top:12px}
+  #s3 .list{margin-top:60px;display:flex;flex-direction:column;align-items:center;gap:34px}
+  #s3 .item{font-size:32px;line-height:1.6}
+  #s3 .item b{font-weight:500}
+  #s3 .item small{display:block;font-size:24px;color:rgba(246,240,228,.62);font-weight:300}
+  #s3 .sep{width:44px;height:1.5px;background:rgba(212,176,106,.55)}
+  #s3 .note{position:absolute;bottom:140px;left:80px;right:80px;font-size:23px;line-height:1.75;color:rgba(246,240,228,.85)}
+  #s3 .note .heart{display:block;width:34px;margin:0 auto 18px;color:var(--gold)}
+  #s3 .note .en{display:block;font-style:italic;font-weight:500;font-size:23px;color:rgba(233,213,166,.7);margin-top:6px}
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="slide dark" id="s1">
+  <canvas class="snow" width="1080" height="1350"></canvas>
+  <img class="logo z" src="images/logo-w.svg" alt="">
+  <p class="presents z"><span class="en">Gallery With</span>기획</p>
+  <div class="ornament z"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.6 6.4L16 8l-6.4 1.6L8 16l-1.6-6.4L0 8l6.4-1.6z"/></svg></div>
+  <p class="sub z">2026 연말 특별 선물전</p>
+  <h1 class="title gold-text z">Special Gift</h1>
+  <p class="artists z">김지연<span>·</span>남주희<span>·</span>윤덕현</p>
+  <div class="when z">
+    <span class="d">2026. 12. 12 (토) – 12. 13 (일)</span>
+    <span class="t">토요일 14 – 18시<i>|</i>일요일 11 – 17시</span>
+  </div>
+  <p class="venue z">갤러리 위드 서울관</p>
+  <div class="ribbon"><svg viewBox="0 0 88 44" fill="none"><path d="M44 22C34 6 14 2 10 12s14 14 34 10z" fill="#d4b06a"/><path d="M44 22C54 6 74 2 78 12s-14 14-34 10z" fill="#d4b06a"/><path d="M44 22C34 6 14 2 10 12" stroke="#a8813d" stroke-width="1.2"/><path d="M44 22C54 6 74 2 78 12" stroke="#a8813d" stroke-width="1.2"/><path d="M42 24l-12 18 6-1 4 3 4-18z" fill="#c29a52"/><path d="M46 24l12 18-6-1-4 3-4-18z" fill="#c29a52"/><circle cx="44" cy="22" r="6" fill="#e9d5a6"/></svg></div>
+</section>
+
+<!-- 2. ARTISTS -->
+<section class="slide" id="s2">
+  <p class="eyebrow">Artists</p>
+  <h2>세 작가가 건네는 연말의 선물</h2>
+  <p class="lead">한 해의 끝, 마음을 담아 고른 작품으로<br>소중한 사람과 나 자신에게 특별한 선물을 건네보세요.</p>
+  <div class="row">
+    <div class="card"><div class="art"><img src="images/artist-1.jpg" alt=""></div><p class="name">김지연</p></div>
+    <div class="card"><div class="art circle"><img src="images/artist-2-circle.png" alt=""></div><p class="name">남주희</p></div>
+    <div class="card"><div class="art"><img src="images/artist-3.jpg" alt=""></div><p class="name">윤덕현</p></div>
+  </div>
+  <div class="foot"><p class="t">Special Gift</p><img src="images/logo.svg" alt=""></div>
+</section>
+
+<!-- 3. INFO -->
+<section class="slide dark" id="s3">
+  <canvas class="snow" width="1080" height="1350"></canvas>
+  <img class="logo z" src="images/logo-w.svg" alt="">
+  <p class="eyebrow z">Exhibition</p>
+  <p class="title gold-text z">Special Gift</p>
+  <p class="sub z">2026 연말 특별 선물전 · <span class="en">Gallery With</span> 기획</p>
+  <div class="list z">
+    <p class="item"><b>김지연 / 남주희 / 윤덕현</b></p>
+    <span class="sep"></span>
+    <p class="item">2026. 12. 12 (토) – 12. 13 (일)<small>토요일 14 – 18시 · 일요일 11 – 17시</small></p>
+    <span class="sep"></span>
+    <p class="item">갤러리 위드 서울관<small>서울 중랑구 용마공원로10가길 24</small></p>
+  </div>
+  <div class="note z">
+    <svg class="heart" viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 41S3 28 3 14.5C3 8 8 3 14 3c4.5 0 8 2.5 10 6 2-3.5 5.5-6 10-6 6 0 11 5 11 11.5C45 28 24 41 24 41z"/></svg>
+    작품 판매 수익금의 일부는 인도네시아 발리 산족 마을 어린이들에게 후원됩니다.
+    <span class="en">A part of the proceeds will be donated to the children of a mountain village in Bali, Indonesia.</span>
+  </div>
+  <div class="ribbon"><svg viewBox="0 0 88 44" fill="none"><path d="M44 22C34 6 14 2 10 12s14 14 34 10z" fill="#d4b06a"/><path d="M44 22C54 6 74 2 78 12s-14 14-34 10z" fill="#d4b06a"/><path d="M44 22C34 6 14 2 10 12" stroke="#a8813d" stroke-width="1.2"/><path d="M44 22C54 6 74 2 78 12" stroke="#a8813d" stroke-width="1.2"/><path d="M42 24l-12 18 6-1 4 3 4-18z" fill="#c29a52"/><path d="M46 24l12 18-6-1-4 3-4-18z" fill="#c29a52"/><circle cx="44" cy="22" r="6" fill="#e9d5a6"/></svg></div>
+</section>
+
+<script>
+  const n = new URLSearchParams(location.search).get('s') || '1';
+  document.getElementById('s' + n).classList.add('on');
+  // fixed-seed snow so every render is identical
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  document.fonts.ready.then(() => document.querySelectorAll('canvas.snow').forEach(c => {
+    const x = c.getContext('2d'), box = c.parentElement.getBoundingClientRect();
+    // keep flakes off the text: collect padded rects of every text element
+    const keep = [...c.parentElement.querySelectorAll('.z')].map(el => {
+      const r = el.getBoundingClientRect(); return [r.left - box.left - 18, r.top - box.top - 14, r.right - box.left + 18, r.bottom - box.top + 14];
+    });
+    const hit = (px, py) => keep.some(([l, t, rr, b]) => px > l && px < rr && py > t && py < b);
+    let drawn = 0;
+    while (drawn < 150) {
+      const gold = rnd() < .3, r = gold ? rnd() * 2 + .8 : rnd() * 3 + .9, a = rnd() * .5 + .3;
+      const px = rnd() * 1080, py = rnd() * 1350;
+      if (hit(px, py)) continue; drawn++;
+      x.beginPath(); x.arc(px, py, r, 0, 6.283);
+      x.fillStyle = gold ? `rgba(233,213,166,${a})` : `rgba(255,255,255,${a * .8})`; x.fill();
+    }
+  }));
+</script>
+</body>
+</html>
